@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cyysu0bdjjimb"]
+
+[ext_resource type="Script" uid="uid://byrak1vovqug8" path="res://Scripts/chestButton.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://bcyypcb33myc6" path="res://Assets/chest.png" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://dqtnvtb6em2l5" path="res://Scripts/coinUI.gd" id="3_epypp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdubu"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d21ai"]
+atlas = ExtResource("1_wtcfe")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rj586"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6r6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdubu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d21ai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}],
+"loop": false,
+"name": &"Bounce",
+"speed": 8.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1047286671]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=507935109]
+offset_right = 1147.0
+offset_bottom = 642.0
+color = Color(0, 18.892, 18.892, 1)
+
+[node name="Button" type="Button" parent="." unique_id=845304103]
+offset_top = 579.99994
+offset_right = 30.0
+offset_bottom = 599.99994
+scale = Vector2(3.0948622, 3.0948622)
+script = ExtResource("1_0e48y")
+
+[node name="ChestAnimation" type="AnimatedSprite2D" parent="Button" unique_id=782751007]
+position = Vector2(-1.0000001, -12.0000305)
+scale = Vector2(1.0000001, 1.0000001)
+sprite_frames = SubResource("SpriteFrames_rj586")
+animation = &"Bounce"
+frame = 6
+frame_progress = 1.0
+centered = false
+
+[node name="CoinLabel" type="Label" parent="." unique_id=610995644]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Coins"
+script = ExtResource("3_epypp")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
