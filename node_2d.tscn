@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cyysu0bdjjimb"]
 
 [ext_resource type="Script" uid="uid://byrak1vovqug8" path="res://Scripts/chestButton.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://dj08vumr6co1p" path="res://Assets/background.png" id="1_0hol4"]
 [ext_resource type="Texture2D" uid="uid://bcyypcb33myc6" path="res://Assets/chest.png" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://dqtnvtb6em2l5" path="res://Scripts/coinUI.gd" id="3_epypp"]
+[ext_resource type="Script" uid="uid://clik2ki8o3ncw" path="res://Scripts/fish.gd" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://d4bgmdnaxbujb" path="res://Prefabs/fish_1.tscn" id="6_kdubu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
 atlas = ExtResource("1_wtcfe")
@@ -59,15 +62,28 @@ animations = [{
 
 [node name="Node2D" type="Node2D" unique_id=1047286671]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=507935109]
-offset_right = 1147.0
-offset_bottom = 642.0
-color = Color(0, 18.892, 18.892, 1)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1103232088]
+offset_left = -8.0
+offset_top = -1.9999995
+offset_right = 472.0
+offset_bottom = 268.0
+scale = Vector2(2.3999996, 2.3999996)
+mouse_filter = 2
+texture = ExtResource("1_0hol4")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=897570846]
+offset_left = 965.00006
+offset_top = -49.0
+offset_right = 975.00006
+offset_bottom = -9.0
+scale = Vector2(20.127827, 20.127827)
+color = Color(0.49411765, 0.2509804, 0.12941177, 1)
 
 [node name="Button" type="Button" parent="." unique_id=845304103]
-offset_top = 579.99994
-offset_right = 30.0
-offset_bottom = 599.99994
+offset_left = 47.000004
+offset_top = 567.0
+offset_right = 77.0
+offset_bottom = 587.0
 scale = Vector2(3.0948622, 3.0948622)
 script = ExtResource("1_0e48y")
 
@@ -81,9 +97,24 @@ frame_progress = 1.0
 centered = false
 
 [node name="CoinLabel" type="Label" parent="." unique_id=610995644]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 998.0
+offset_top = 16.0
+offset_right = 1041.0
+offset_bottom = 39.0
 text = "Coins"
 script = ExtResource("3_epypp")
 
+[node name="Fish button" type="Button" parent="." unique_id=1203042228]
+offset_left = 985.0
+offset_top = 74.0
+offset_right = 1135.0
+offset_bottom = 124.0
+text = "TEST"
+script = ExtResource("5_q6r6c")
+
+[node name="Node2D" parent="." unique_id=395560643 instance=ExtResource("6_kdubu")]
+position = Vector2(23, 19)
+swimArea = Rect2(50, 50, 900, 200)
+
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Fish button" to="Fish button" method="_on_pressed"]

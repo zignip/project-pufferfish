@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d4bgmdnaxbujb"]
+
+[ext_resource type="Script" uid="uid://dcg5no2glqio0" path="res://Scripts/fishBehaviour.gd" id="1_nlptd"]
+[ext_resource type="Texture2D" uid="uid://o3d8l16frhbd" path="res://Assets/Fish1.png" id="1_x4cc7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj586"]
+atlas = ExtResource("1_x4cc7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
+atlas = ExtResource("1_x4cc7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dvvi6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj586")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4d7sh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=395560643]
+scale = Vector2(-1, 1)
+script = ExtResource("1_nlptd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1630872839]
+position = Vector2(16, 16)
+sprite_frames = SubResource("SpriteFrames_dvvi6")
+autoplay = "default"
+frame = 1
+frame_progress = 0.83472085
