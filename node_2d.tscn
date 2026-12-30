@@ -109,12 +109,9 @@ offset_left = 985.0
 offset_top = 74.0
 offset_right = 1135.0
 offset_bottom = 124.0
-text = "TEST"
 script = ExtResource("5_q6r6c")
-
-[node name="Node2D" parent="." unique_id=395560643 instance=ExtResource("6_kdubu")]
-position = Vector2(23, 19)
-swimArea = Rect2(50, 50, 900, 200)
+fishPriceMult = 1.2
+fish = ExtResource("6_kdubu")
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
 [connection signal="pressed" from="Fish button" to="Fish button" method="_on_pressed"]

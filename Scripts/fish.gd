@@ -1,9 +1,10 @@
 extends Button
 
 var fishCount: int = 1
-var fishPrice: float = 10
-
-
+@export var fishPrice: float = 10
+@export var fishIncome: float = 1
+@export var fishPriceMult: float = 1.1
+@export var fish: PackedScene
 
 func _ready() -> void:
 	CoinControl.coinsChanged.connect(_update_button)
@@ -18,14 +19,21 @@ func _update_button(coins: int) -> void:
 		Color.RED
 
 func _on_pressed() -> void:
+	if fish == null:
+		push_warning("no fish selected" + name)
+		return
+	if !(CoinControl.spend(fishPrice)):
+		return
+	get_tree().current_scene.add_child(fish.instantiate())
+
+	
+	
 	var cost := ceili(fishPrice)
-	fishPrice *= 1.1
+	fishPrice *= fishPriceMult
 	
 	if CoinControl.spend(fishPrice):
 		fishCount += 1
 		#spawn in a fish
+		
 	else:
 		fishPrice /= 1.1
-		
-#SPAWN FISH FUNCTION LATER
-		
